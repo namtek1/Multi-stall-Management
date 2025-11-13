@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <style>
+    /* Reset & base layout */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: #0a0f2c;
+      color: white;
+    }
+
+    /* Animated orange bubbles */
+    .bubble {
+      position: absolute;
+      bottom: -100px;
+      background: rgba(255, 165, 0, 0.4);
+      border-radius: 50%;
+      animation: rise 10s infinite ease-in;
+    }
+
+    @keyframes rise {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 0.8;
+      }
+      100% {
+        transform: translateY(-110vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    .bubble:nth-child(1) { left: 10%; width: 30px; height: 30px; animation-delay: 0s; }
+    .bubble:nth-child(2) { left: 25%; width: 50px; height: 50px; animation-delay: 2s; }
+    .bubble:nth-child(3) { left: 40%; width: 25px; height: 25px; animation-delay: 4s; }
+    .bubble:nth-child(4) { left: 55%; width: 60px; height: 60px; animation-delay: 1s; }
+    .bubble:nth-child(5) { left: 70%; width: 40px; height: 40px; animation-delay: 3s; }
+    .bubble:nth-child(6) { left: 85%; width: 20px; height: 20px; animation-delay: 5s; }
+
+    /* Home link */
+    .home-link {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      background: rgba(255,255,255,0.15);
+      padding: 8px 14px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    .home-link:hover {
+      background: rgba(255,255,255,0.3);
+      transform: scale(1.05);
+    }
+
+    /* Dashboard container */
+    .dashboard {
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      width: 90%;
+      max-width: 600px;
+      text-align: center;
+    }
+
+    .dashboard h2 {
+      margin-bottom: 1.5rem;
+      font-size: 1.8rem;
+      text-shadow: 0 0 8px rgba(255, 255, 255, 0.3);
+    }
+
+    /* Privilege links grid */
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 15px;
+      width: 100%;
+    }
+
+    .links-grid a {
+      background-color: white;
+      color: #001f3f;
+      padding: 15px 10px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+    }
+
+    .links-grid a:hover {
+      background-color: #f8f8f8;
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 6px 12px rgba(255, 165, 0, 0.4);
+    }
+
+    /* Footer */
+    footer {
+      position: absolute;
+      bottom: 10px;
+      width: 100%;
+      text-align: center;
+      color: white;
+      font-size: 0.9rem;
+      opacity: 0.8;
+    }
+
+    @media (max-width: 600px) {
+      .dashboard h2 {
+        font-size: 1.5rem;
+      }
+      .links-grid {
+        grid-template-columns: 1fr; /* stack vertically on small screens */
+      }
+      .links-grid a {
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background bubbles -->
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+  <div class="bubble"></div>
+
+
+  <!-- Dashboard main content -->
+  <div class="dashboard">
+    <h2>Admin Dashboard</h2>
+    <div class="links-grid">
+      <a href="add_location.php">Add New Location</a>
+      <a href="view_locations.php">View All Locations</a>
+      <a href="sales_trend.php">Sales Trends</a>
+      <a href="stock_transfer.php">Stock Transfer</a>
+      <a href="products_admin.php">Manage Products</a>
+      <a href="sales_admin.php">Product Sales</a>
+      <a href="staff_management.php">Manage Users</a>
+    </div>
+  </div>
+   <br><br><br>
+    <a href="logout.php?role=admin"><h1><b>LOG OUT</b></h1></a>  
+    
+  <footer>© <span id="year"></span> Powered By Antek Technologies</footer>
+
+  <script>
+    // Auto-renewing footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

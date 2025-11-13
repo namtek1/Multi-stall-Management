@@ -1,0 +1,72 @@
+CREATE DATABASE retail_management;
+USE retail_management;
+
+CREATE TABLE locations (
+  location_id INT AUTO_INCREMENT PRIMARY KEY,
+  location_name VARCHAR(100) UNIQUE NOT NULL,
+  address VARCHAR(255),
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE users (
+  user_id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) UNIQUE NOT NULL,
+  password VARCHAR(255) NOT NULL,
+  role ENUM('admin','staff') NOT NULL,
+  location_id INT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (location_id) REFERENCES locations(location_id)
+);
+
+CREATE TABLE products (
+  product_id INT AUTO_INCREMENT PRIMARY KEY,
+  product_name VARCHAR(100) NOT NULL,
+  sku VARCHAR(50) UNIQUE,
+  category VARCHAR(100),
+  price DECIMAL(10,2) NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE stock (
+  stock_id INT AUTO_INCREMENT PRIMARY KEY,
+  product_id INT NOT NULL,
+  location_id INT NOT NULL,
+  quantity INT DEFAULT 0,
+  last_updated DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  FOREIGN KEY (product_id) REFERENCES products(product_id),
+  FOREIGN KEY (location_id) REFERENCES locations(location_id)
+);
+
+CREATE TABLE sales (
+  sale_id INT AUTO_INCREMENT PRIMARY KEY,
+  location_id INT NOT NULL,
+  user_id INT NOT NULL,
+  total_amount DECIMAL(10,2) NOT NULL,
+  sale_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (location_id) REFERENCES locations(location_id),
+  FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+CREATE TABLE sale_items (
+  sale_item_id INT AUTO_INCREMENT PRIMARY KEY,
+  sale_id INT NOT NULL,
+  product_id INT NOT NULL,
+  quantity INT NOT NULL,
+  unit_price DECIMAL(10,2) NOT NULL,
+  FOREIGN KEY (sale_id) REFERENCES sales(sale_id),
+  FOREIGN KEY (product_id) REFERENCES products(product_id)
+);
+
+CREATE TABLE stock_transfers (
+  transfer_id INT AUTO_INCREMENT PRIMARY KEY,
+  product_id INT NOT NULL,
+  from_location_id INT NOT NULL,
+  to_location_id INT NOT NULL,
+  quantity INT NOT NULL,
+  transferred_by INT NOT NULL,
+  transfer_date DATETIME DEFAULT CURRENT_TIMESTAMP,
+  FOREIGN KEY (product_id) REFERENCES products(product_id),
+  FOREIGN KEY (from_location_id) REFERENCES locations(location_id),
+  FOREIGN KEY (to_location_id) REFERENCES locations(location_id),
+  FOREIGN KEY (transferred_by) REFERENCES users(user_id)
+);

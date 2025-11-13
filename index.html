@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home/Login</title>
+  <style>
+    /* Reset & base layout */
+    * { margin:0; padding:0; box-sizing:border-box; font-family:"Poppins",sans-serif; }
+    body {
+      height:100vh;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      background:#0a0f2c;
+      color:white;
+      overflow:hidden;
+    }
+
+    /* Background animated bubbles */
+    .bubble {
+      position:absolute; bottom:-100px; background:rgba(255,165,0,0.4);
+      border-radius:50%; animation:rise 10s infinite ease-in;
+    }
+    @keyframes rise {
+      0% { transform:translateY(0) scale(1); opacity:0.8; }
+      100% { transform:translateY(-110vh) scale(1.5); opacity:0; }
+    }
+    .bubble:nth-child(1){left:10%;width:30px;height:30px;animation-delay:0s;}
+    .bubble:nth-child(2){left:25%;width:50px;height:50px;animation-delay:2s;}
+    .bubble:nth-child(3){left:40%;width:25px;height:25px;animation-delay:4s;}
+    .bubble:nth-child(4){left:55%;width:60px;height:60px;animation-delay:1s;}
+    .bubble:nth-child(5){left:70%;width:40px;height:40px;animation-delay:3s;}
+    .bubble:nth-child(6){left:85%;width:20px;height:20px;animation-delay:5s;}
+
+    /* Floating card container */
+    .card {
+      background: rgba(0,0,0,0.6);
+      padding: 40px 35px;
+      border-radius: 50px;
+      text-align:center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.6);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      max-width:400px;
+      width:90%;
+      animation: floatCard 4s ease-in-out infinite;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.8);
+    }
+
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Logo */
+    .logo { width:140px; height:auto; margin-bottom:15px; display:block; object-fit:contain; filter:drop-shadow(0 0 12px rgba(255,255,255,0.6)); transition: transform 0.3s ease; }
+    .logo:hover { transform:scale(1.05); }
+
+    /* Info text below logo */
+    .info { font-size:1rem; color:rgba(255,255,255,0.85); margin-bottom:25px; }
+
+    /* Login button */
+    .login-btn { background-color:#001f3f; color:white; padding:14px 32px; border:none; border-radius:30px; font-size:1.1rem; cursor:pointer; transition:0.3s; }
+    .login-btn:hover { background-color:#003366; transform:scale(1.05); }
+
+    /* Popup base */
+    .popup { display:none; position:fixed; top:50%; left:50%; transform:translate(-50%,-50%); background-color:#ccc; padding:20px; border-radius:15px; z-index:100; width:90%; max-width:350px; text-align:center; box-shadow:0 0 10px rgba(0,0,0,0.3); }
+    .popup.active { display:block; animation:fadeIn 0.4s ease-in-out; }
+    @keyframes fadeIn { from { opacity:0; transform:translate(-50%,-45%); } to { opacity:1; transform:translate(-50%,-50%); } }
+
+    /* Buttons inside popup */
+    .popup button, .popup a { display:block; width:100%; margin:10px 0; padding:10px; background-color:gold; border:none; border-radius:8px; font-size:1rem; cursor:pointer; color:#000; font-weight:bold; text-decoration:none; transition:0.3s; }
+    .popup button:hover, .popup a:hover { background-color:#ffd700; }
+
+    /* Dark navy nested popup */
+    .inner-popup { background-color:#001f3f; color:white; }
+    .inner-popup input { width:100%; margin:10px 0; padding:10px; border-radius:8px; border:none; font-size:1rem; }
+    .ok-btn { background-color:gold; color:#000; font-weight:bold; }
+    .ok-btn:hover { background-color:#ffd700; }
+
+    footer { position:absolute; bottom:10px; width:100%; text-align:center; color:white; font-size:0.9rem; opacity:0.8; }
+
+    @media (max-width:600px){
+      .logo{width:110px;}
+      .login-btn{padding:12px 28px; font-size:1rem;}
+      .info{font-size:0.9rem;}
+      .card{padding:30px; border-radius:40px;}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Background bubbles -->
+  <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+  <div class="bubble"></div><div class="bubble"></div><div class="bubble"></div>
+
+  <!-- Floating card container -->
+  <div class="card">
+    <img src="logo.png" alt="Company Logo" class="logo">
+    <div class="info">Welcome! <br><br> <b>Manage your products, stock, and sales efficiently in one place.</b></div>
+    <button class="login-btn" id="loginBtn">Login</button>
+  </div>
+
+  <!-- Login popup -->
+  <div class="popup" id="loginPopup">
+    <h3>Select Login Type</h3>
+    <button id="adminBtn">Admin</button>
+    <button id="staffBtn">Staff</button>
+  </div>
+
+  <!-- Admin popup -->
+  <div class="popup inner-popup" id="adminPopup">
+    <h3>Admin Login</h3>
+    <input type="text" id="adminUser" placeholder="Username">
+    <input type="password" id="adminPass" placeholder="Password">
+    <button class="ok-btn" onclick="adminLogin()">OK</button>
+  </div>
+
+  <footer>© <span id="year"></span> Powered by Antek Technologies.</footer>
+
+  <script>
+    // Elements
+    const loginBtn = document.getElementById("loginBtn");
+    const loginPopup = document.getElementById("loginPopup");
+    const adminBtn = document.getElementById("adminBtn");
+    const staffBtn = document.getElementById("staffBtn");
+    const adminPopup = document.getElementById("adminPopup");
+
+    // Show login popup
+    loginBtn.onclick = () => loginPopup.classList.add("active");
+
+    // Admin popup
+    adminBtn.onclick = () => {
+      loginPopup.classList.remove("active");
+      adminPopup.classList.add("active");
+    };
+
+    // Staff button redirects to staff_login.php
+    staffBtn.onclick = () => {
+      window.location.href = "staff_login.php";
+    };
+
+    // Hardcoded credentials
+    const adminCreds = { username: "admin", password: "admin123" };
+
+    // Admin login
+    function adminLogin() {
+      const user = document.getElementById("adminUser").value;
+      const pass = document.getElementById("adminPass").value;
+      if (user === adminCreds.username && pass === adminCreds.password) {
+        window.location.href = "dashboard.html";
+      } else {
+        alert("Invalid admin credentials!");
+      }
+    }
+
+    // Footer year
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
